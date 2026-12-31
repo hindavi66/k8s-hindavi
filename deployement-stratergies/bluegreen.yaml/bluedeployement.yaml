@@ -1,0 +1,19 @@
+apiversion: apps/v1
+kind: Deployement
+metadata: 
+  name: blue-deployement
+spec:
+  replicas: 2
+  selector:
+   matchLabels:
+    app: blue
+  template:
+    metadata:
+     labels:
+      app: blue
+    spec:
+      containers:
+      - name: blue-container
+        image: mayurpandit25/ecommerce-cartify:v1.0
+        ports:
+           - containerPort: 80      
